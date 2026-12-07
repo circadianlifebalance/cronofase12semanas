@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cronofase Fase 2 · Arquitectura Circadiana 12 Semanas</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EDE4;
+      --surface-warm: #EFE6D8;
+      --border: #E2D7C7;
+      --border-strong: #CEBFA9;
+      --text: #1F1C18;
+      --text-muted: #665C50;
+      --primary: #C85A32;
+      --primary-dark: #A64420;
+      --primary-light: #FCEEE8;
+      --accent: #2B6A58;
+      --accent-dark: #1F5143;
+      --accent-light: #E7F2EE;
+      --amber: #B87314;
+      --amber-light: #FDF3E1;
+      --danger: #9F2B2B;
+      --danger-light: #FDECEC;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(31, 28, 24, 0.05);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.52;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 18px 64px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 3px;
+      display: block;
+    }
+    .brand h1 {
+      margin: 0 0 4px;
+      font-size: 1.48rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .card p.sub {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Portal de Decodificación */
+    .portal-box {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7F1E7 100%);
+      border: 1.5px solid var(--border-strong);
+    }
+    .code-entry-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+    .code-textarea {
+      flex: 1;
+      min-width: 260px;
+      min-height: 52px;
+      max-height: 110px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      resize: vertical;
+    }
+    .code-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Lectura de huella (3 pasos transparentes) */
+    .trace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .trace-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      position: relative;
+    }
+    .trace-step-num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .trace-step strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+    .trace-step p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* 2-Column Main Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 880px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Clock Panel */
+    .clock-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .clock-panel h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .clock-legend {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      text-align: left;
+    }
+    .mini-stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .mini-stat .k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .mini-stat .v {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    /* Active Week Calibration Desk */
+    .rule-hero {
+      background: var(--primary-light);
+      border: 1.5px solid #E9B9A6;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .rule-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .phase-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .origin-badge {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      background: var(--surface);
+      border: 1px solid #DFB09C;
+      color: var(--primary-dark);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .rule-hero h3 {
+      margin: 4px 0 6px;
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+    .rule-hero p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .calibrator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .field select, .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 0.88rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .checkin-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+    }
+    .checkin-box h4 {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--accent-dark);
+    }
+
+    /* 12-Week Horizon Ribbon */
+    .blocks-header {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 720px) {
+      .blocks-header { grid-template-columns: 1fr; }
+    }
+    .block-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+    .block-pill strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+    }
+    .block-pill span { color: var(--text-muted); font-size: 0.76rem; }
+
+    .weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px;
+    }
+    @media (max-width: 860px) {
+      .weeks-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .weeks-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .week-tile {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 10px 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+    .week-tile:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .week-tile.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 3px 10px rgba(200, 90, 50, 0.12);
+    }
+    .week-tile.done {
+      border-color: #9CC7B9;
+      background: var(--accent-light);
+    }
+    .week-tile.done.active {
+      border-color: var(--primary);
+    }
+    .w-num {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .w-lever {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0 3px;
+      line-height: 1.25;
+    }
+    .w-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Continuity Key Box */
+    .plan-key-box {
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .plan-key-input {
+      flex: 1;
+      min-width: 240px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 28, 24, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .modal-box textarea {
+      width: 100%;
+      height: 210px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card, .clock-panel { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="copyModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px;">Contenido listo para copiar</h3>
+      <p style="margin:0; font-size:0.84rem; color:var(--text-muted);">Selecciona el texto (Ctrl+C / Cmd+C) y guárdalo en un lugar seguro.</p>
+      <textarea id="copyModalText" readonly></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-primary" onclick="selectAndCopyModal()">Seleccionar todo</button>
+        <button class="btn" onclick="closeCopyModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-eyebrow">Crono-Ingeniería Aplicada · Programa 12 Semanas</span>
+        <h1>Cronofase · Fase 2 · Arquitectura Circadiana</h1>
+        <p>Decodificación local de huella 7D, calibración semanal transparente y continuidad <code>PLAN12W</code>.</p>
+      </div>
+      <div class="no-print" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+        <span class="status-pill"><span class="status-dot"></span><span id="profilePill">Sin huella cargada</span></span>
+        <button class="btn btn-sm" onclick="loadDemoHuella()">Cargar ejemplo</button>
+        <button class="btn btn-sm" onclick="resetPhase2()">Limpiar sesión</button>
+      </div>
+    </header>
+
+    <!-- MÓDULO A: PORTAL DE DECODIFICACIÓN -->
+    <section class="card portal-box">
+      <h2>1. Portal de Decodificación Local (<code>CRONO-...</code> o <code>PLAN12W-...</code>)</h2>
+      <p class="sub">Pega tu código privado de Fase 1 (<code>CRONO-...</code>) para generar tu plan de 12 semanas, o un código <code>PLAN12W-...</code> para retomar una revisión intermedia. Todo se procesa localmente en tu navegador.</p>
+      <div class="code-entry-row no-print">
+        <textarea id="importCodeInput" class="code-textarea" placeholder="Pega aquí tu código CRONO-... o PLAN12W-..."></textarea>
+        <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
+          <button class="btn btn-primary" onclick="importTransferCode()">Decodificar huella</button>
+        </div>
+      </div>
+      <div id="importFeedback" style="font-size:0.84rem; margin-top:8px; font-weight:600;"></div>
+
+      <div id="traceStepsContainer" class="trace-grid" style="display:none;"></div>
+    </section>
+
+    <!-- ESPACIO PRINCIPAL DE TRABAJO (2 COLUMNAS) -->
+    <div id="mainWorkspace" style="display:none;">
+      <div class="workspace-grid">
+        <!-- COLUMNA IZQUIERDA: ANILLO 24H HEREDADO -->
+        <aside class="clock-panel">
+          <h3>Huella Horaria Heredada (24h)</h3>
+          <p style="margin:0 0 10px; font-size:0.8rem; color:var(--text-muted);" id="clockContextLabel">Contexto: —</p>
+          <svg id="clockSvg" width="264" height="264" viewBox="0 0 264 264"></svg>
+          <div class="clock-legend">
+            <span><strong style="color:#C85A32;">■</strong> Vigilia</span>
+            <span><strong style="color:#2B6A58;">■</strong> Comidas</span>
+            <span><strong style="color:#B87314;">●</strong> Luz 1ªh</span>
+          </div>
+          <div class="mini-stats" id="inheritedMiniStats"></div>
+        </aside>
+
+        <!-- COLUMNA DERECHA: MESA DE CALIBRACIÓN SEMANAL -->
+        <section class="card" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div>
+              <h2 style="margin:0;">Mesa de Calibración · Semana <span id="activeWeekNumTitle">1</span> de 12</h2>
+              <p class="sub" style="margin:2px 0 0;">Una sola palanca activa por semana con trazabilidad explícita de origen.</p>
+            </div>
+            <div class="no-print" style="display:flex; gap:6px;">
+              <button class="btn btn-sm" onclick="stepWeek(-1)">← Anterior</button>
+              <button class="btn btn-sm" onclick="stepWeek(1)">Siguiente →</button>
+            </div>
+          </div>
+
+          <div class="rule-hero" id="activeRuleHero"></div>
+
+          <div class="calibrator-grid no-print">
+            <div class="field">
+              <label for="calLeverSelect">Palanca asignada a esta semana</label>
+              <select id="calLeverSelect" onchange="updateWeekCalibration()">
+                <option value="luz_matinal">Luz natural matinal (ancla de fase)</option>
+                <option value="cierre_cena">Cierre digestivo antes de dormir</option>
+                <option value="estabilidad_despertar">Estabilidad de hora de despertar</option>
+                <option value="apagon_nocturno">Apagón lumínico y pantallas nocturnas</option>
+                <option value="ventana_esfuerzo">Ubicación de esfuerzo físico y cafeína</option>
+                <option value="resiliencia_finde">Consolidación y margen en días libres</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calToleranceSelect">Umbral / Tolerancia calibrada</label>
+              <select id="calToleranceSelect" onchange="updateWeekCalibration()">
+                <option value="estricto">Estricto (objetivo óptimo diario)</option>
+                <option value="realista" selected>Realista (5 de 7 días · margen flexible)</option>
+                <option value="suave">Progresivo (paso mínimo sin fricción)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="checkin-box">
+            <h4>Pulso de cierre de Semana <span id="checkinWeekLabel">1</span> (30 segundos)</h4>
+            <div class="calibrator-grid" style="margin-bottom:10px;">
+              <div class="field">
+                <label for="chkDays">Días cumplidos (0–7)</label>
+                <select id="chkDays">
+                  <option value="">Pendiente de cerrar</option>
+                  <option value="0">0 / 7 días</option>
+                  <option value="1">1 / 7 días</option>
+                  <option value="2">2 / 7 días</option>
+                  <option value="3">3 / 7 días</option>
+                  <option value="4">4 / 7 días</option>
+                  <option value="5">5 / 7 días (Objetivo cumplido)</option>
+                  <option value="6">6 / 7 días</option>
+                  <option value="7">7 / 7 días</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="chkEnergy">Energía media semanal (1–5)</label>
+                <select id="chkEnergy">
+                  <option value="1">1 · Muy baja</option>
+                  <option value="2">2 · Baja</option>
+                  <option value="3" selected>3 · Estable</option>
+                  <option value="4">4 · Buena</option>
+                  <option value="5">5 · Muy alta</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="chkSleep">Calidad de sueño semanal (1–5)</label>
+                <select id="chkSleep">
+                  <option value="1">1 · Fragmentado</option>
+                  <option value="2">2 · Regular</option>
+                  <option value="3" selected>3 · Correcto</option>
+                  <option value="4">4 · Reparador</option>
+                  <option value="5">5 · Muy profundo</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="chkNote">Fricción real observada (opcional, máx. 1 línea)</label>
+              <input type="text" id="chkNote" placeholder="Ej. Cena tardía el jueves por trabajo; resto de semana estable." />
+            </div>
+            <div class="no-print" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-accent" onclick="saveWeekCheckin()">Guardar pulso semanal</button>
+              <span id="checkinFeedback" style="font-size:0.83rem; color:var(--accent-dark); font-weight:600;"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- MÓDULO B: HORIZONTE DE 12 SEMANAS -->
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;">Horizonte de 12 Semanas · Mapa de Fases</h2>
+            <p class="sub" style="margin:2px 0 0;">Haz clic en cualquier semana para inspeccionar su origen o calibrar su regla.</p>
+          </div>
+          <span id="horizonProgressPill" class="status-pill">0 / 12 semanas registradas</span>
+        </div>
+
+        <div class="blocks-header">
+          <div class="block-pill">
+            <strong>Bloque I · Semanas 1–4</strong>
+            <span>Estabilización del ancla base (cuello de botella)</span>
+          </div>
+          <div class="block-pill">
+            <strong>Bloque II · Semanas 5–8</strong>
+            <span>Acoplamiento metabólico y contraste día/noche</span>
+          </div>
+          <div class="block-pill">
+            <strong>Bloque III · Semanas 9–12</strong>
+            <span>Consolidación y resiliencia en agenda variable</span>
+          </div>
+        </div>
+
+        <div class="weeks-grid" id="weeksGrid"></div>
+      </section>
+
+      <!-- MÓDULO D: LLAVE DE CONTINUIDAD PLAN12W Y EXPORTACIÓN -->
+      <section class="card plan-key-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <div>
+            <h2 style="margin:0;">Llave de Continuidad (<code>PLAN12W-...</code>) e Informe Ejecutivo</h2>
+            <p class="sub" style="margin:2px 0 0;">Guarda este código tras cada actualización para retomar tu plan de 12 semanas en cualquier revisión posterior.</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="sendPlanByEmail()">Enviar por correo</button>
+            <button class="btn" onclick="copyExecutiveReport()">Copiar informe</button>
+            <button class="btn" onclick="window.print()">Imprimir / PDF</button>
+          </div>
+        </div>
+        <div class="code-entry-row no-print">
+          <input type="text" id="plan12wOutput" class="plan-key-input" readonly onclick="this.select()" />
+          <button class="btn btn-primary" onclick="copyPlan12wCode()">Copiar código PLAN12W</button>
+        </div>
+        <div id="planCopyFeedback" style="font-size:0.82rem; color:var(--accent-dark); font-weight:600; margin-top:6px;"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const TARGET_EMAIL = "circadianlifebalance@gmail.com";
+
+    const CONTEXT_LABELS = {
+      general: "Rutina Diurna General",
+      femenina: "Salud Femenina · Perimenopausia / Menopausia",
+      deporte: "Rendimiento Deportivo y Fitness",
+      turnos: "Turnos / Horarios Variables"
+    };
+
+    const LEVER_CATALOG = {
+      luz_matinal: {
+        title: "Ancla de Luz Natural Matinal",
+        blockTag: "Señal de fase · Bloque A",
+        targets: {
+          estricto: "20–30 min de luz exterior en los primeros 30 min tras despertar (7/7 días).",
+          realista: "15–25 min de luz exterior en los primeros 45 min tras despertar (mínimo 5/7 días).",
+          suave: "10 min de luz natural junto a ventana abierta o balcón nada más levantarte."
+        }
+      },
+      cierre_cena: {
+        title: "Cierre Digestivo y Margen Nocturno",
+        blockTag: "Ventana metabólica · Bloque B",
+        targets: {
+          estricto: "Última ingesta calórica ≥ 3,0 h antes de acostarte todos los días.",
+          realista: "Dejar ≥ 2,5 h entre la última comida y el sueño al menos 5 noches/semana.",
+          suave: "Adelantar la cena habitual 30 minutos respecto a tu mediana de Fase 1."
+        }
+      },
+      estabilidad_despertar: {
+        title: "Estabilidad de Hora de Despertar",
+        blockTag: "Coherencia semanal · Jetlag social",
+        targets: {
+          estricto: "Variación máxima de ±20 min en la hora de despertar toda la semana.",
+          realista: "Mantener el despertar dentro de ±30 min en laborables y ±45 min en días libres.",
+          suave: "Evitar desplazamientos superiores a 60 min el fin de semana respecto al lunes."
+        }
+      },
+      apagon_nocturno: {
+        title: "Apagón Lumínico y Desaceleración",
+        blockTag: "Transición nocturna · Bloque D",
+        targets: {
+          estricto: "60 min sin pantallas brillantes ni luz blanca fría antes de acostarte.",
+          realista: "45 min de luz cálida tenue y sin pantallas intensas antes de dormir (5/7 noches).",
+          suave: "Activar filtro cálido y bajar intensidad lumínica 30 min antes de ir a la cama."
+        }
+      },
+      ventana_esfuerzo: {
+        title: "Franja de Esfuerzo y Corte de Estimulantes",
+        blockTag: "Activación diurna · Bloque C",
+        targets: {
+          estricto: "Entrenamiento en franja diurna fija y cero cafeína en las 10 h previas al sueño.",
+          realista: "Concentrar sesiones intensas antes de las 19:30 h y cortar cafeína 8–9 h antes de dormir.",
+          suave: "Sustituir estimulantes de tarde por pausa activa de 10 min con luz natural."
+        }
+      },
+      resiliencia_finde: {
+        title: "Consolidación y Flexibilidad Controlada",
+        blockTag: "Autonomía · Bloque III",
+        targets: {
+          estricto: "Mantener el doble ancla (luz matinal + cierre de cena) incluso en eventos o viajes.",
+          realista: "Si se retrasa la cena un día social, compensar asegurando luz matinal al día siguiente.",
+          suave: "Elegir 1 de los 2 anclas principales como innegociable durante el fin de semana."
+        }
+      }
+    };
+
+    let appState = loadPhase2State();
+
+    function loadPhase2State() {
+      try {
+        const raw = localStorage.getItem("cronofase_fase2_v1");
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        sourceType: null,
+        basePayload: null,
+        activeWeek: 1,
+        weeks: []
+      };
+    }
+
+    function savePhase2State() {
+      try {
+        localStorage.setItem("cronofase_fase2_v1", JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function decodeBase64Url(b64url) {
+      let b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4 !== 0) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function encodeBase64Url(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function inferLeverSequence(payload) {
+      const idc = payload.idc || {};
+      const med = payload.medians || {};
+      const ctx = payload.context || "general";
+
+      const scores = [
+        { lever: "luz_matinal", score: Number(idc.luz || 0), reason: `Bloque Luz basal en ${Number(idc.luz || 0).toFixed(1)}/13,5 y despertar mediano ${med.wake || "07:30"}` },
+        { lever: "cierre_cena", score: Number(idc.com || 0), reason: `Margen cena→sueño mediano de ${med.dinnerToBedH ?? 2.0} h (ventana ${med.feedWindowH ?? 12} h)` },
+        { lever: "apagon_nocturno", score: Number(idc.sue || 0), reason: `Bloque Sueño basal en ${Number(idc.sue || 0).toFixed(1)}/13,5 y descanso percibido ${med.avgSleep ?? 3.5}/5` },
+        { lever: "ventana_esfuerzo", score: Number(idc.mov || 0), reason: `Bloque Movimiento/Alerta en ${Number(idc.mov || 0).toFixed(1)}/13,5 y energía media ${med.avgEnergy ?? 3.5}/5` }
+      ];
+
+      if (Number(med.wakeSpreadMin || 0) > 75 && ctx !== "turnos") {
+        scores.push({ lever: "estabilidad_despertar", score: 11.5, reason: `Amplitud de despertar semanal de ${med.wakeSpreadMin} min en Fase 1` });
+      } else {
+        scores.push({ lever: "estabilidad_despertar", score: 6.0, reason: `Consolidación de regularidad horaria semanal (${med.wakeSpreadMin || 35} min)` });
+      }
+
+      scores.sort((a, b) => b.score - a.score);
+      const top1 = scores[0];
+      const top2 = scores[1];
+      const top3 = scores[2];
+      const top4 = scores[3];
+
+      const plan = [];
+      for (let w = 1; w <= 12; w++) {
+        let chosen = top1;
+        if (w === 3 || w === 4) chosen = top2;
+        else if (w === 5 || w === 6) chosen = top3;
+        else if (w === 7 || w === 8) chosen = top4;
+        else if (w >= 9) {
+          chosen = { lever: "resiliencia_finde", reason: `Integración de ${LEVER_CATALOG[top1.lever].title} + ${LEVER_CATALOG[top2.lever].title}` };
+        }
+        plan.push({
+          week: w,
+          lever: chosen.lever,
+          tolerance: "realista",
+          origin: chosen.reason,
+          daysDone: "",
+          energy: 3,
+          sleep: 3,
+          note: ""
+        });
+      }
+      return plan;
+    }
+
+    function importTransferCode() {
+      const raw = (document.getElementById("importCodeInput").value || "").replace(/\s+/g, "").trim();
+      const fb = document.getElementById("importFeedback");
+
+      if (!raw) {
+        fb.style.color = "var(--danger)";
+        fb.textContent = "Pega un código CRONO-... o PLAN12W-... antes de decodificar.";
+        return;
+      }
+
+      try {
+        if (raw.startsWith("CRONO-")) {
+          const jsonStr = decodeBase64Url(raw.slice(6));
+          const data = JSON.parse(jsonStr);
+          if (!data || !data.idc) throw new Error("Estructura CRONO no válida");
+
+          appState = {
+            sourceType: "CRONO",
+            basePayload: data,
+            activeWeek: 1,
+            weeks: inferLeverSequence(data)
+          };
+          savePhase2State();
+          fb.style.color = "var(--accent-dark)";
+          fb.textContent = "✓ Huella Fase 1 decodificada localmente. Plan inicial de 12 semanas generado.";
+          renderPhase2();
+        } else if (raw.startsWith("PLAN12W-")) {
+          const jsonStr = decodeBase64Url(raw.slice(8));
+          const data = JSON.parse(jsonStr);
+          if (!data || !Array.isArray(data.weeks) || data.weeks.length !== 12) {
+            throw new Error("Estructura PLAN12W no válida");
+          }
+          appState = {
+            sourceType: "PLAN12W",
+            basePayload: data.basePayload || {},
+            activeWeek: data.activeWeek || 1,
+            weeks: data.weeks
+          };
+          savePhase2State();
+          fb.style.color = "var(--accent-dark)";
+          fb.textContent = "✓ Plan de 12 semanas restaurado desde código PLAN12W.";
+          renderPhase2();
+        } else {
+          throw new Error("El código debe comenzar por CRONO- o PLAN12W-");
+        }
+      } catch (err) {
+        fb.style.color = "var(--danger)";
+        fb.textContent = "No se pudo leer el código: verifica que lo hayas copiado completo sin espacios extra.";
+      }
+    }
+
+    function loadDemoHuella() {
+      const demoPayload = {
+        v: 1,
+        src: "cronofase-f1",
+        createdAt: "2026-12-07",
+        volunteer: { name: "Participante Demo", email: "demo@cronofase.es" },
+        context: "general",
+        idc: { total: 27.0, level: "Moderado", luz: 9.0, com: 7.5, mov: 4.5, sue: 6.0, priorityLabel: "Luz y anclaje matinal" },
+        daysCount: 7,
+        medians: {
+          wake: "07:20",
+          firstMeal: "08:45",
+          lastMeal: "21:45",
+          bed: "23:30",
+          wakeSpreadMin: 85,
+          feedWindowH: 13.0,
+          dinnerToBedH: 1.8,
+          avgEnergy: 3.3,
+          avgSleep: 3.4,
+          bottleneck: "Baja señal lumínica matinal y cena cercana al sueño",
+          rule: "15 min de luz exterior tras despertar"
+        }
+      };
+      const code = "CRONO-" + encodeBase64Url(JSON.stringify(demoPayload));
+      document.getElementById("importCodeInput").value = code;
+      importTransferCode();
+    }
+
+    function timeToMins(t) {
+      if (!t || !t.includes(":")) return 450;
+      const [h, m] = t.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function drawClockSvg(wakeStr, firstStr, lastStr, bedStr) {
+      const svg = document.getElementById("clockSvg");
+      const cx = 132, cy = 132, rOuter = 98, rInner = 74;
+      const wakeM = timeToMins(wakeStr || "07:15");
+      const firstM = timeToMins(firstStr || "08:30");
+      const lastM = timeToMins(lastStr || "21:15");
+      let bedM = timeToMins(bedStr || "23:30");
+      if (bedM < 360) bedM += 1440;
+
+      function polar(mins, r) {
+        const angle = ((mins % 1440) / 1440) * 2 * Math.PI - Math.PI / 2;
+        return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+      }
+
+      function arcPath(startM, endM, r) {
+        let s = ((startM % 1440) + 1440) % 1440;
+        let e = ((endM % 1440) + 1440) % 1440;
+        let diff = e - s;
+        if (diff <= 0) diff += 1440;
+        const p1 = polar(s, r);
+        const p2 = polar(s + diff, r);
+        const large = diff > 720 ? 1 : 0;
+        return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+
+      const sunPt = polar(wakeM + 20, rOuter);
+
+      svg.innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="#EAE1D3" stroke-width="14" />
+        <path d="${arcPath(wakeM, bedM, rOuter)}" fill="none" stroke="#E59A7E" stroke-width="14" stroke-linecap="round" />
+        <path d="${arcPath(firstM, lastM, rInner)}" fill="none" stroke="#2B6A58" stroke-width="10" stroke-linecap="round" />
+        <circle cx="${sunPt.x.toFixed(1)}" cy="${sunPt.y.toFixed(1)}" r="6.5" fill="#B87314" stroke="#FFF" stroke-width="1.5" />
+        <text x="${cx}" y="20" text-anchor="middle" font-size="11" fill="#665C50" font-weight="700">00h</text>
+        <text x="248" y="${cy + 4}" text-anchor="middle" font-size="11" fill="#665C50" font-weight="700">06h</text>
+        <text x="${cx}" y="254" text-anchor="middle" font-size="11" fill="#665C50" font-weight="700">12h</text>
+        <text x="16" y="${cy + 4}" text-anchor="middle" font-size="11" fill="#665C50" font-weight="700">18h</text>
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="12" fill="#1F1C18" font-weight="800">Ritmo Base</text>
+        <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10.5" fill="#665C50">${wakeStr || "07:15"} → ${bedStr || "23:30"}</text>
+      `;
+    }
+
+    function renderTraceSteps() {
+      const box = document.getElementById("traceStepsContainer");
+      const p = appState.basePayload;
+      if (!p) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "grid";
+      const volName = (p.volunteer && p.volunteer.name) ? p.volunteer.name : "Participante";
+      const ctxName = CONTEXT_LABELS[p.context] || "Rutina Diurna General";
+      const idc = p.idc || {};
+      const med = p.medians || {};
+
+      box.innerHTML = `
+        <div class="trace-step">
+          <span class="trace-step-num">Paso 01 · Perfil e IDC Basal</span>
+          <strong>${volName} · IDC ${Number(idc.total || 0).toFixed(1)} / 54 (${idc.level || "—"})</strong>
+          <p>Contexto: <strong>${ctxName}</strong>. Sub-índices: Luz ${idc.luz ?? 0} · Comidas ${idc.com ?? 0} · Mov. ${idc.mov ?? 0} · Sueño ${idc.sue ?? 0}.</p>
+        </div>
+        <div class="trace-step">
+          <span class="trace-step-num">Paso 02 · Medianas Reales 7D</span>
+          <strong>Despertar ${med.wake || "—"} · Cena→Sueño ${med.dinnerToBedH ?? "—"} h</strong>
+          <p>Ventana comidas ${med.firstMeal || "—"}–${med.lastMeal || "—"} (${med.feedWindowH ?? "—"} h). Energía media ${med.avgEnergy ?? "—"}/5 · Sueño ${med.avgSleep ?? "—"}/5.</p>
+        </div>
+        <div class="trace-step">
+          <span class="trace-step-num">Paso 03 · Causalidad del Plan</span>
+          <strong>Cuello de botella: ${med.bottleneck || idc.priorityLabel || "Sincronización base"}</strong>
+          <p>Las primeras 4 semanas atacan directamente esta fricción antes de sumar nuevas variables.</p>
+        </div>
+      `;
+    }
+
+    function selectWeek(w) {
+      appState.activeWeek = w;
+      savePhase2State();
+      renderActiveWeekDesk();
+      renderWeeksGrid();
+      updatePlan12wOutput();
+    }
+
+    function stepWeek(delta) {
+      const next = Math.min(12, Math.max(1, appState.activeWeek + delta));
+      selectWeek(next);
+    }
+
+    function renderActiveWeekDesk() {
+      const wIdx = appState.activeWeek - 1;
+      const wObj = appState.weeks[wIdx];
+      if (!wObj) return;
+
+      document.getElementById("activeWeekNumTitle").textContent = wObj.week;
+      document.getElementById("checkinWeekLabel").textContent = wObj.week;
+
+      const meta = LEVER_CATALOG[wObj.lever] || LEVER_CATALOG.luz_matinal;
+      const targetText = meta.targets[wObj.tolerance] || meta.targets.realista;
+      const blockLabel = wObj.week <= 4 ? "Bloque I · Estabilización" : wObj.week <= 8 ? "Bloque II · Acoplamiento" : "Bloque III · Consolidación";
+
+      document.getElementById("activeRuleHero").innerHTML = `
+        <div class="rule-hero-top">
+          <span class="phase-tag">${blockLabel} · ${meta.blockTag}</span>
+          <span class="origin-badge">Origen del ajuste: ${wObj.origin}</span>
+        </div>
+        <h3>${meta.title}</h3>
+        <p><strong>Regla activa Semana ${wObj.week}:</strong> ${targetText}</p>
+      `;
+
+      document.getElementById("calLeverSelect").value = wObj.lever;
+      document.getElementById("calToleranceSelect").value = wObj.tolerance;
+      document.getElementById("chkDays").value = wObj.daysDone === "" ? "" : String(wObj.daysDone);
+      document.getElementById("chkEnergy").value = String(wObj.energy || 3);
+      document.getElementById("chkSleep").value = String(wObj.sleep || 3);
+      document.getElementById("chkNote").value = wObj.note || "";
+    }
+
+    function updateWeekCalibration() {
+      const wObj = appState.weeks[appState.activeWeek - 1];
+      if (!wObj) return;
+      wObj.lever = document.getElementById("calLeverSelect").value;
+      wObj.tolerance = document.getElementById("calToleranceSelect").value;
+      wObj.origin = "Calibración manual en sesión (" + LEVER_CATALOG[wObj.lever].title + ")";
+      savePhase2State();
+      renderActiveWeekDesk();
+      renderWeeksGrid();
+      updatePlan12wOutput();
+    }
+
+    function saveWeekCheckin() {
+      const wObj = appState.weeks[appState.activeWeek - 1];
+      if (!wObj) return;
+      const daysVal = document.getElementById("chkDays").value;
+      wObj.daysDone = daysVal === "" ? "" : Number(daysVal);
+      wObj.energy = Number(document.getElementById("chkEnergy").value);
+      wObj.sleep = Number(document.getElementById("chkSleep").value);
+      wObj.note = (document.getElementById("chkNote").value || "").trim();
+
+      savePhase2State();
+      renderWeeksGrid();
+      updatePlan12wOutput();
+
+      const fb = document.getElementById("checkinFeedback");
+      fb.textContent = `✓ Semana ${wObj.week} guardada y llave PLAN12W actualizada.`;
+      setTimeout(() => { fb.textContent = ""; }, 3000);
+    }
+
+    function renderWeeksGrid() {
+      const grid = document.getElementById("weeksGrid");
+      let completed = 0;
+
+      grid.innerHTML = appState.weeks.map(w => {
+        const isDone = w.daysDone !== "" && w.daysDone !== null;
+        if (isDone) completed++;
+        const isActive = w.week === appState.activeWeek;
+        const meta = LEVER_CATALOG[w.lever] || LEVER_CATALOG.luz_matinal;
+        const shortName = meta.title.replace("Ancla de ", "").replace(" y Margen Nocturno", "");
+        const statusTxt = isDone ? `${w.daysDone}/7 d · E:${w.energy} S:${w.sleep}` : "Pendiente";
+
+        return `
+          <button type="button" class="week-tile ${isActive ? "active" : ""} ${isDone ? "done" : ""}" onclick="selectWeek(${w.week})">
+            <div class="w-num">
+              <span>S${String(w.week).padStart(2, "0")}</span>
+              <span>${isDone ? "✓" : "•"}</span>
+            </div>
+            <div class="w-lever">${shortName}</div>
+            <div class="w-meta">${statusTxt}</div>
+          </button>`;
+      }).join("");
+
+      document.getElementById("horizonProgressPill").textContent = `${completed} / 12 semanas registradas`;
+    }
+
+    function generatePlan12wCode() {
+      if (!appState.basePayload || !appState.weeks.length) return "";
+      const payload = {
+        v: 1,
+        src: "cronofase-f2",
+        updatedAt: new Date().toISOString().slice(0, 10),
+        activeWeek: appState.activeWeek,
+        basePayload: appState.basePayload,
+        weeks: appState.weeks
+      };
+      return "PLAN12W-" + encodeBase64Url(JSON.stringify(payload));
+    }
+
+    function updatePlan12wOutput() {
+      const code = generatePlan12wCode();
+      document.getElementById("plan12wOutput").value = code;
+    }
+
+    async function copyPlan12wCode() {
+      const code = generatePlan12wCode();
+      if (!code) return;
+      const fb = document.getElementById("planCopyFeedback");
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(code);
+          fb.textContent = "✓ Código PLAN12W-... copiado al portapapeles.";
+          return;
+        }
+      } catch (e) {}
+
+      document.getElementById("copyModalText").value = code;
+      document.getElementById("copyModal").classList.add("open");
+    }
+
+    function buildExecutiveReportText() {
+      const p = appState.basePayload || {};
+      const vol = p.volunteer || { name: "Participante", email: "No indicado" };
+      const idc = p.idc || {};
+      const med = p.medians || {};
+      const code = generatePlan12wCode();
+
+      const lines = [
+        "=== INFORME CRONOFASE FASE 2 · PROGRAMA 12 SEMANAS ===",
+        `Participante: ${vol.name} (${vol.email})`,
+        `Contexto: ${CONTEXT_LABELS[p.context] || "General"}`,
+        `Basal Fase 1 -> IDC: ${idc.total ?? "—"}/54 | Despertar: ${med.wake || "—"} | Ventana comidas: ${med.firstMeal || "—"}–${med.lastMeal || "—"} | Margen cena→sueño: ${med.dinnerToBedH ?? "—"} h`,
+        "",
+        "EVOLUCIÓN SEMANAL (12 SEMANAS):"
+      ];
+
+      appState.weeks.forEach(w => {
+        const meta = LEVER_CATALOG[w.lever] || LEVER_CATALOG.luz_matinal;
+        const doneStr = w.daysDone !== "" ? `${w.daysDone}/7 días · Energía ${w.energy}/5 · Sueño ${w.sleep}/5` : "Pendiente";
+        lines.push(`- Semana ${w.week}: ${meta.title} [${w.tolerance}] -> ${doneStr}${w.note ? " | Nota: " + w.note : ""}`);
+      });
+
+      lines.push("", "LLAVE DE CONTINUIDAD PLAN12W:", code);
+      return lines.join("\n");
+    }
+
+    function sendPlanByEmail() {
+      const p = appState.basePayload || {};
+      const vol = p.volunteer || { name: "Participante" };
+      const subject = encodeURIComponent(`Cronofase Fase 2 (12 Semanas) · ${vol.name}`);
+      const body = encodeURIComponent(buildExecutiveReportText());
+      window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    async function copyExecutiveReport() {
+      const txt = buildExecutiveReportText();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(txt);
+          alert("Informe de 12 semanas copiado al portapapeles.");
+          return;
+        }
+      } catch (e) {}
+      document.getElementById("copyModalText").value = txt;
+      document.getElementById("copyModal").classList.add("open");
+    }
+
+    function selectAndCopyModal() {
+      const ta = document.getElementById("copyModalText");
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+    }
+
+    function closeCopyModal() {
+      document.getElementById("copyModal").classList.remove("open");
+    }
+
+    function resetPhase2() {
+      if (!confirm("¿Seguro que quieres limpiar la sesión actual de Fase 2 en este navegador?")) return;
+      localStorage.removeItem("cronofase_fase2_v1");
+      appState = { sourceType: null, basePayload: null, activeWeek: 1, weeks: [] };
+      document.getElementById("importCodeInput").value = "";
+      document.getElementById("importFeedback").textContent = "";
+      renderPhase2();
+    }
+
+    function renderPhase2() {
+      const ws = document.getElementById("mainWorkspace");
+      const pill = document.getElementById("profilePill");
+
+      if (!appState.basePayload || !appState.weeks.length) {
+        ws.style.display = "none";
+        document.getElementById("traceStepsContainer").style.display = "none";
+        pill.textContent = "Sin huella cargada";
+        return;
+      }
+
+      ws.style.display = "block";
+      const p = appState.basePayload;
+      const volName = (p.volunteer && p.volunteer.name) ? p.volunteer.name : "Participante";
+      pill.textContent = `${volName} · Origen ${appState.sourceType}`;
+
+      renderTraceSteps();
+
+      const med = p.medians || {};
+      const idc = p.idc || {};
+      document.getElementById("clockContextLabel").textContent = CONTEXT_LABELS[p.context] || "Rutina Diurna General";
+      drawClockSvg(med.wake, med.firstMeal, med.lastMeal, med.bed);
+
+      document.getElementById("inheritedMiniStats").innerHTML = `
+        <div class="mini-stat"><div class="k">IDC Basal</div><div class="v">${Number(idc.total || 0).toFixed(1)} / 54</div></div>
+        <div class="mini-stat"><div class="k">Ventana Comidas</div><div class="v">${med.feedWindowH ?? "—"} h</div></div>
+        <div class="mini-stat"><div class="k">Cena → Sueño</div><div class="v">${med.dinnerToBedH ?? "—"} h</div></div>
+        <div class="mini-stat"><div class="k">Amplitud Despertar</div><div class="v">${med.wakeSpreadMin ?? "—"} min</div></div>
+      `;
+
+      renderActiveWeekDesk();
+      renderWeeksGrid();
+      updatePlan12wOutput();
+    }
+
+    renderPhase2();
+  </script>
+</body>
+</html>
